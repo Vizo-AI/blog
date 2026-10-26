@@ -1,0 +1,213 @@
+<!DOCTYPE html><html lang="en"><head><script>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference = 'system';
+
+        try {
+          const stored = window.localStorage.getItem('vizo-theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored;
+        } catch {
+          // Storage can be unavailable in privacy-restricted contexts.
+        }
+
+        const resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = preference;
+        root.style.colorScheme = resolved;
+      })();
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v7.2.0"><meta name="description" content="A financial firm may be able to demonstrate an impressive AI recommendation in minutes. Reconstructing that recommendation months later, after a model update, a staff change and a customer complaint, can take considerably longer. That…"><meta id="theme-color" name="theme-color" content="#0e0f11"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://ai-blog.ixo8.com/2026/10/26/wall-street-s-ai-audit-trail-is-becoming-a-competitive-feature/"><link rel="alternate" type="application/rss+xml" title="Vizo AI" href="/rss.xml"><style>@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/24d457dd795739ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:normal;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/e0254323ea68b855.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:italic;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:normal;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:italic;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}:root{--font-serif:"Source Serif 4-77ba8a10457dfacb","Source Serif 4-77ba8a10457dfacb fallback: Times New Roman",Georgia,serif;}</style><link rel="preload" href="/_astro/fonts/24d457dd795739ed.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Inter-912952f8a2e65f75;src:url("/_astro/fonts/5288773a5a229461.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:100 900;font-style:normal;}@font-face{font-family:"Inter-912952f8a2e65f75 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}:root{--font-sans:Inter-912952f8a2e65f75,"Inter-912952f8a2e65f75 fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/5288773a5a229461.woff2" as="font" type="font/woff2" crossorigin><meta property="og:site_name" content="Vizo AI"><meta property="og:type" content="article"><meta property="og:title" content="Wall Street’s AI Audit Trail Is Becoming a Competitive Feature, Vizo AI"><meta property="og:description" content="A financial firm may be able to demonstrate an impressive AI recommendation in minutes. Reconstructing that recommendation months later, after a model update, a staff change and a customer complaint, can take considerably longer. That…"><meta property="og:url" content="https://ai-blog.ixo8.com/2026/10/26/wall-street-s-ai-audit-trail-is-becoming-a-competitive-feature/"><meta name="twitter:card" content="summary_large_image"><title>Wall Street’s AI Audit Trail Is Becoming a Competitive Feature, Vizo AI</title><link rel="stylesheet" href="/_astro/BaseLayout.BtRPW27g.css"></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="/" aria-label="Vizo AI home"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><div class="nav-actions"><nav class="nav-links" aria-label="Primary navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a class="search-link" href="/explore/?focus=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.25 4.25"></path></svg><span>Search</span><kbd aria-hidden="true">⌘K</kbd></a></nav><details class="mobile-nav" data-mobile-nav><summary class="icon-button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav class="popover mobile-nav-menu" aria-label="Mobile navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/explore/?focus=search">Search archive</a></nav></details><div class="theme-picker" data-theme-picker><button class="icon-button theme-trigger" type="button" aria-label="Choose color theme" aria-haspopup="true" aria-expanded="false" data-theme-trigger><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2.75v2M12 19.25v2M21.25 12h-2M4.75 12h-2M18.54 5.46l-1.42 1.42M6.88 17.12l-1.42 1.42M18.54 18.54l-1.42-1.42M6.88 6.88 5.46 5.46"></path></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15.3A8 8 0 0 1 8.7 4.6 8 8 0 1 0 19.4 15.3Z"></path></svg></button><div class="popover theme-menu" data-theme-menu hidden role="group" aria-label="Color theme"><button type="button" data-theme-value="light" aria-pressed="false"><span>Light</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="dark" aria-pressed="false"><span>Dark</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="system" aria-pressed="false"><span>System</span><span class="theme-check" aria-hidden="true">✓</span></button></div></div></div></div></header><main id="content"><div class="page-back shell"><a class="back-link" href="/explore/" data-back-link aria-label="Go back to the previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path><path d="M8 12h11"></path></svg><span>Back</span></a></div><article class="article"><header class="article-header"><span class="kicker">Analysis</span><h1 class="article-title">Wall Street’s AI Audit Trail Is Becoming a Competitive Feature</h1><p class="article-deck">A financial firm may be able to demonstrate an impressive AI recommendation in minutes. Reconstructing that recommendation months later, after a model update, a staff change and a customer complaint, can take considerably longer. That…</p><p class="article-byline"><span>By Vizo AI</span><time datetime="2026-10-26">October 26, 2026</time><span>8 min read</span></p></header><div class="article-layout"><aside class="article-rail"><nav class="toc" aria-labelledby="toc-title" data-toc><details class="toc-details" data-toc-details open><summary id="toc-title">On this page</summary><ol><li><a href="#the-regulator-is-asking-about-conduct" data-toc-link="the-regulator-is-asking-about-conduct">The regulator is asking about conduct</a></li><li><a href="#following-a-recommendation-back-to-its-source" data-toc-link="following-a-recommendation-back-to-its-source">Following a recommendation back to its source</a></li><li><a href="#a-familiar-voice-is-no-longer-enough" data-toc-link="a-familiar-voice-is-no-longer-enough">A familiar voice is no longer enough</a></li><li><a href="#policies-are-spreading-faster-than-evidence" data-toc-link="policies-are-spreading-faster-than-evidence">Policies are spreading faster than evidence</a></li><li><a href="#a-procurement-advantage-hiding-in-the-logs" data-toc-link="a-procurement-advantage-hiding-in-the-logs">A procurement advantage hiding in the logs</a></li></ol></details></nav><script>
+  // The rail precedes the article body in the DOM, so wait for the headings.
+  document.addEventListener('DOMContentLoaded', () => {
+    const toc = document.querySelector('[data-toc]');
+    if (!(toc instanceof HTMLElement)) return;
+
+    const details = toc.querySelector('[data-toc-details]');
+    const wide = window.matchMedia('(min-width: 1180px)');
+    const syncOpen = () => {
+      if (details instanceof HTMLDetailsElement) details.open = wide.matches;
+    };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+
+    toc.addEventListener('click', (event) => {
+      if (!wide.matches && event.target instanceof HTMLAnchorElement && details instanceof HTMLDetailsElement) details.open = false;
+    });
+
+    const links = new Map([...toc.querySelectorAll('[data-toc-link]')].map((link) => [link.getAttribute('data-toc-link'), link]));
+    const targets = [...links.keys()].map((id) => document.getElementById(id ?? '')).filter(Boolean);
+    if (targets.length === 0) return;
+
+    // The active section is the last heading scrolled past the top third of
+    // the viewport, so jumps and fast scrolls still land on the right entry.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const threshold = window.innerHeight * 0.3;
+      let activeId = null;
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= threshold) activeId = target.id;
+        else break;
+      }
+      links.forEach((link, key) => {
+        if (key === activeId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }, { once: true });
+</script></aside><div class="article-main"><div class="prose" data-pagefind-body><p>A financial firm may be able to demonstrate an impressive AI recommendation in minutes. Reconstructing that recommendation months later, after a model update, a staff change and a customer complaint, can take considerably longer. That difference is becoming a practical test of whether AI belongs inside regulated financial workflows.</p>
+<p>That is the practical consequence of the US Securities and Exchange Commission’s fiscal 2027 examination priorities, released October 23. The agency has put advanced AI-related technology alongside cybersecurity, investor protection and traditional supervisory duties. Its examiners will scrutinize automated advice, algorithmic trading, disclosures, safeguards and firms’ preparations for AI-enabled fraud. For financial institutions, the commercial challenge is increasingly to make AI activity reconstructable: a usable trail from model-assisted action to the responsible human, control and customer outcome. [1][2]</p>
+<p>The priorities do not establish a new AI licensing regime. They are a staff document describing where examiners expect to look under existing securities laws. That narrower reading is essential. It also makes the document consequential for companies already deploying AI: a compliance obligation does not disappear because a new model, vendor or workflow performs part of the work. [2]</p>
+<h2 id="the-regulator-is-asking-about-conduct">The regulator is asking about conduct</h2>
+<p>In the report’s emerging-financial-technology section names investment analysis, customer management and code development as areas where regulated firms are using what the SEC calls “super intelligence,” abbreviated SI. That is the agency’s terminology in this publication; it should not be read as proof that the systems in ordinary use possess any scientifically established level of superintelligence. The document then identifies concrete examination targets: monitoring policies for automated tools used in fraud detection, back-office work, anti-money-laundering compliance, Regulation Best Interest and trading. [2]</p>
+<p>Regulation Best Interest, or Reg BI, governs standards of conduct for broker-dealers making recommendations to retail customers. Its appearance matters because an automated recommendation is still a recommendation. An AI-assisted workflow cannot be assessed solely by whether the generated text sounds plausible or a model scores well on a financial benchmark. The relevant inquiry concerns the client’s investment profile, the product being recommended, conflicts and the firm’s supervision of the result.</p>
+<p>The report specifies three tests for reviews of automated investment tools and trading algorithms: whether representations are fair and accurate; whether actual operations and controls match disclosures; and whether algorithms produce advice or recommendations consistent with investors’ profiles or stated strategies. These are unusually operational questions. A firm may have a polished AI policy yet struggle to show which model version produced a particular output, what information it received, whether a human changed the recommendation, or why the result was suitable for that customer. [2]</p>
+<p>The SEC is also preserving continuity. Its fiscal 2026 priorities already covered AI technologies, trading algorithms and automated investment tools. The 2027 document therefore represents renewed and more explicit attention, rather than the first appearance of AI on the examination agenda. Claims that Wall Street has suddenly acquired a wholly new set of AI-specific rules would misstate the source. [3]</p>
+<h2 id="following-a-recommendation-back-to-its-source">Following a recommendation back to its source</h2>
+<p>Consider a hypothetical wealth manager using a language model to summarize a prospectus before an adviser recommends a complex fund. The model may extract the investment objective accurately but omit a redemption restriction buried in the document. If the adviser relies on the summary, the firm’s exposure turns on the recommendation and its existing obligations. A model-provider accuracy claim does not resolve whether the manager exercised appropriate diligence.</p>
+<p>A credible evidence trail would preserve the source documents, the model or application version, the material prompts or workflow configuration, the generated analysis, the checks performed and the final approved recommendation. That is a proposed control design, not a checklist mandated word-for-word by the SEC. Its value is that it connects technical behavior to the regulator’s stated tests. The same principle applies when an agent updates customer records, proposes a trade or drafts a client communication.</p>
+<p>The difficulty rises with systems that can call external tools. A conversational assistant may produce a single response that is easy to review. An agent can search an internal database, invoke a pricing service, draft an instruction and transmit it to another system. If a firm records only the final message, the decisive action may be invisible. Logging every intermediate token is neither necessarily feasible nor always desirable, especially where sensitive information is involved. Firms instead need records calibrated to material decisions, permissions, tool calls, exceptions and approvals.</p>
+<p>This changes how vendors should be evaluated. Procurement teams have often asked about model accuracy, security certifications and data retention. They now have reason to ask whether a provider exposes version histories, structured event logs, access boundaries, exportable records and mechanisms for testing changes. A model can be excellent at the task and still be expensive to govern if its actions cannot be independently reconstructed.</p>
+<p>The cost is organizational as much as technical. Compliance officers need access to engineering evidence; engineers need to understand why certain outputs constitute regulated recommendations; business managers must decide when a human review is substantive rather than ceremonial. Without that coordination, a firm may accumulate dashboards that show AI usage while leaving its highest-risk decisions unexplained.</p>
+<h2 id="a-familiar-voice-is-no-longer-enough">A familiar voice is no longer enough</h2>
+<p>The 2027 priorities separately address threats from AI-generated phishing and synthetic voice or video used for social engineering. The report connects those threats to firms’ cybersecurity preparations and to identity-theft controls under Regulation S-ID. It also calls attention to third-party service providers and shared technology in the cybersecurity section. The implication is that AI governance cannot stop at checking a model’s answers. It must encompass the ways attackers impersonate clients, employees and counterparties. [2]</p>
+<p>A voice that resembles a client is no longer a sufficient basis for authorizing a sensitive change. Firms may need independent callbacks, transaction limits, stronger identity checks and separation of duties for account transfers. Those are risk-based responses to the threats described in the report, not new universal requirements announced on October 23. A financial firm that buys AI-assisted fraud detection while retaining weak authorization procedures could improve one control and leave the consequential failure path open.</p>
+<p>Customer information adds another layer. The SEC’s 2024 amendments to Regulation S-P require covered institutions to maintain incident-response programs for unauthorized access to or use of customer information and, subject to conditions and exceptions, notify affected individuals within the prescribed period. The 2027 priorities say examiners will review response programs, customer notification procedures and service-provider oversight. This is existing rulemaking being examined in a market where AI vendors and agent workflows can multiply the number of systems handling sensitive records. [2][4]</p>
+<p>The distinction matters for buyers. A vendor’s promise that customer data will not train a model is useful but incomplete. The regulated institution also needs to know who can access data, where records travel, what happens after a security incident, and whether the vendor can supply evidence quickly enough to support the institution’s response. Contracts, architecture and incident rehearsals become part of the AI deployment decision.</p>
+<h2 id="policies-are-spreading-faster-than-evidence">Policies are spreading faster than evidence</h2>
+<p>Industry survey evidence suggests firms understand the concern, although it does not establish that their controls work. In a 2026 survey released by the Investment Adviser Association, ACA Group and Yuter Compliance Consulting, 85% of respondents identified AI as a leading compliance topic, 80% reported formal AI adoption, and 86% reported acceptable-use policies and inventories of AI tools. Seventy-two percent said they had increased AI compliance testing. The survey was conducted online in April and May and reflects participating firms, not a randomized census of all US advisers. [5]</p>
+<p>Those figures are encouraging for basic governance. They also expose a gap between maintaining an inventory and demonstrating that a deployed system behaves as described. A list of approved tools says little about whether a recommendation can be traced to its inputs, whether a vendor silently changes a model, or whether an employee routes sensitive work through an unapproved interface. Testing must sample actual workflows and exceptions rather than verify only that policies exist.</p>
+<p>The SEC has pursued misleading AI representations before. In March 2024 it announced settled charges against two investment advisers over false or misleading statements about their purported AI use; the firms agreed to pay $400,000 in combined civil penalties. Those cases are not proof of a new enforcement campaign in 2027. They illustrate why a firm’s marketing claims and the evidence of what its systems do should be examined together. [6]</p>
+<p>The strongest objection to expanding AI-specific compliance work is practical: established fiduciary, supervisory, privacy and anti-fraud obligations already cover the conduct. Building an elaborate separate AI bureaucracy can duplicate controls, delay useful automation and consume resources without improving investor outcomes. The 2027 priorities themselves support part of that objection. Their disclaimer says the staff publication creates no additional legal obligations, and their examinations remain risk-based. [2]</p>
+<p>That counterargument points toward a more disciplined design. Firms should attach AI controls to the existing process that bears the legal responsibility: investment recommendations, trading, communications, customer-data handling or incident response. Low-risk drafting assistance need not receive the same scrutiny as an agent authorized to move money. The appropriate unit of governance is the business action and its potential harm, with model behavior documented where it affects that action.</p>
+<h2 id="a-procurement-advantage-hiding-in-the-logs">A procurement advantage hiding in the logs</h2>
+<p>For AI vendors selling to banks, brokers and advisers, the opportunity is tangible. Products that make review, version control, permissioning and incident reconstruction straightforward can reduce the cost of a buyer’s compliance work. That advantage is unlikely to appear on a generic model leaderboard. It emerges in procurement questionnaires, pilot acceptance criteria and the hours required to investigate an exception.</p>
+<p>There are limits to what this report can predict. Examination priorities are neither an exhaustive enforcement forecast nor a promise that every firm will receive an AI-focused inspection. The SEC may change emphasis as markets evolve. The agency also plans a November 9 roundtable on machine-understandable data and advanced AI-related systems, indicating that it is still gathering views about the information infrastructure surrounding these tools. No outcome of that future event can yet be assumed. [1][7]</p>
+<p>Before approving the next expansion, a financial institution could select one material AI-assisted decision made last week and reconstruct it without asking the original employee to remember what happened. Can the firm identify the data, system version, permissions, checks, disclosures and person accountable? Can it show why the decision served the client? If the answer depends on a vendor screenshot or an informal explanation, the next deployment should wait for better evidence. That test is more demanding than a successful demo, and closer to what the SEC has said it intends to examine.</p>
+</div><footer class="article-record"><dl class="record-list"><div><dt>Published</dt><dd><time datetime="2026-10-26">October 26, 2026</time></dd></div><div><dt>Sources recorded</dt><dd>None recorded</dd></div></dl></footer></div></div></article><section class="section shell related" aria-labelledby="related-title"><div class="section-head"><h2 id="related-title" class="section-title">Related analysis</h2></div><div class="related-grid"><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/23/pytorch-is-opening-the-door-to-rival-ai-chips-the-hard-part-comes-after-the-first-run/">PyTorch Is Opening the Door to Rival AI Chips. The Hard Part Comes After the First Run.</a></h3><p class="story-meta"><time datetime="2026-10-23">Oct 23, 2026</time><span aria-hidden="true">·</span><span>8 min read</span></p></article><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/19/anthropic-s-5-equity-pledge-has-an-unwritten-rulebook/">Anthropic’s 5% Equity Pledge Has an Unwritten Rulebook</a></h3><p class="story-meta"><time datetime="2026-10-19">Oct 19, 2026</time><span aria-hidden="true">·</span><span>2 min read</span></p></article><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/14/gemini-4-argon-s-launch-discount-expires-in-november-enterprise-buyers-need-a-different-scorecard/">Gemini 4 Argon’s Launch Discount Expires in November. Enterprise Buyers Need a Different Scorecard.</a></h3><p class="story-meta"><time datetime="2026-10-14">Oct 14, 2026</time><span aria-hidden="true">·</span><span>8 min read</span></p></article></div></section></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><nav class="footer-links" aria-label="Footer"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/rss.xml">RSS</a></nav><p class="footer-note">Source-aware analysis, published with its sources.</p></div></footer><script>
+      const root = document.documentElement;
+      const themePicker = document.querySelector('[data-theme-picker]');
+      const themeTrigger = document.querySelector('[data-theme-trigger]');
+      const themeMenu = document.querySelector('[data-theme-menu]');
+      const themeOptions = [...document.querySelectorAll('[data-theme-value]')];
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeColor = document.querySelector('#theme-color');
+
+      function setTheme(preference, persist = true) {
+        const allowed = ['light', 'dark', 'system'];
+        const nextPreference = allowed.includes(preference) ? preference : 'system';
+        const resolved = nextPreference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : nextPreference;
+
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = nextPreference;
+        root.style.colorScheme = resolved;
+        themeColor?.setAttribute('content', resolved === 'dark' ? '#0e0f11' : '#faf8f4');
+        themeOptions.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.themeValue === nextPreference));
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem('vizo-theme', nextPreference);
+          } catch {
+            // Keep the in-memory choice when storage is unavailable.
+          }
+        }
+      }
+
+      function closeThemeMenu({ restoreFocus = false } = {}) {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = true;
+        themeTrigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) themeTrigger.focus();
+      }
+
+      function openThemeMenu() {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = false;
+        themeTrigger.setAttribute('aria-expanded', 'true');
+      }
+
+      setTheme(root.dataset.themePreference ?? 'system', false);
+
+      themeTrigger?.addEventListener('click', () => {
+        if (themeMenu instanceof HTMLElement && themeMenu.hidden) openThemeMenu();
+        else closeThemeMenu();
+      });
+
+      themeOptions.forEach((option, index) => {
+        option.addEventListener('click', () => {
+          setTheme(option.dataset.themeValue ?? 'system');
+          closeThemeMenu({ restoreFocus: true });
+        });
+
+        option.addEventListener('keydown', (event) => {
+          if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const targetIndex = event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? themeOptions.length - 1
+              : (index + (event.key === 'ArrowDown' ? 1 : -1) + themeOptions.length) % themeOptions.length;
+          themeOptions[targetIndex]?.focus();
+        });
+      });
+
+      systemTheme.addEventListener('change', () => {
+        if (root.dataset.themePreference === 'system') setTheme('system', false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (themePicker instanceof HTMLElement && !themePicker.contains(event.target)) closeThemeMenu();
+
+        document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => {
+          if (nav instanceof HTMLElement && !nav.contains(event.target)) nav.removeAttribute('open');
+        });
+      });
+
+      document.querySelectorAll('[data-mobile-nav] a').forEach((link) => {
+        link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+      });
+
+      document.querySelector('[data-back-link]')?.addEventListener('click', (event) => {
+        if (!document.referrer || window.history.length <= 1) return;
+
+        try {
+          const previous = new URL(document.referrer);
+          const current = new URL(window.location.href);
+          const canReturn = previous.origin === current.origin && previous.pathname !== current.pathname;
+
+          if (canReturn) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch {
+          // Keep the destination fallback when the referrer cannot be parsed.
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeThemeMenu({ restoreFocus: themeTrigger?.getAttribute('aria-expanded') === 'true' });
+          document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => nav.removeAttribute('open'));
+          return;
+        }
+
+        if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+
+        event.preventDefault();
+        const searchInput = document.querySelector('#research-search');
+
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.focus();
+        } else {
+          window.location.assign('/explore/?focus=search');
+        }
+      });
+    </script></body></html>

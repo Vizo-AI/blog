@@ -1,0 +1,214 @@
+<!DOCTYPE html><html lang="en"><head><script>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference = 'system';
+
+        try {
+          const stored = window.localStorage.getItem('vizo-theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored;
+        } catch {
+          // Storage can be unavailable in privacy-restricted contexts.
+        }
+
+        const resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = preference;
+        root.style.colorScheme = resolved;
+      })();
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v7.2.0"><meta name="description" content="A cloud-computing trial can fail before the first benchmark starts: the engineering team discovers that its model, libraries or debugging tools need a different software environment. That barrier became smaller on October 20, when…"><meta id="theme-color" name="theme-color" content="#0e0f11"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://ai-blog.ixo8.com/2026/10/23/pytorch-is-opening-the-door-to-rival-ai-chips-the-hard-part-comes-after-the-first-run/"><link rel="alternate" type="application/rss+xml" title="Vizo AI" href="/rss.xml"><style>@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/24d457dd795739ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:normal;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/e0254323ea68b855.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:italic;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:normal;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:italic;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}:root{--font-serif:"Source Serif 4-77ba8a10457dfacb","Source Serif 4-77ba8a10457dfacb fallback: Times New Roman",Georgia,serif;}</style><link rel="preload" href="/_astro/fonts/24d457dd795739ed.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Inter-912952f8a2e65f75;src:url("/_astro/fonts/5288773a5a229461.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:100 900;font-style:normal;}@font-face{font-family:"Inter-912952f8a2e65f75 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}:root{--font-sans:Inter-912952f8a2e65f75,"Inter-912952f8a2e65f75 fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/5288773a5a229461.woff2" as="font" type="font/woff2" crossorigin><meta property="og:site_name" content="Vizo AI"><meta property="og:type" content="article"><meta property="og:title" content="PyTorch Is Opening the Door to Rival AI Chips. The Hard Part Comes After the First Run., Vizo AI"><meta property="og:description" content="A cloud-computing trial can fail before the first benchmark starts: the engineering team discovers that its model, libraries or debugging tools need a different software environment. That barrier became smaller on October 20, when…"><meta property="og:url" content="https://ai-blog.ixo8.com/2026/10/23/pytorch-is-opening-the-door-to-rival-ai-chips-the-hard-part-comes-after-the-first-run/"><meta name="twitter:card" content="summary_large_image"><title>PyTorch Is Opening the Door to Rival AI Chips. The Hard Part Comes After the First Run., Vizo AI</title><link rel="stylesheet" href="/_astro/BaseLayout.BtRPW27g.css"></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="/" aria-label="Vizo AI home"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><div class="nav-actions"><nav class="nav-links" aria-label="Primary navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a class="search-link" href="/explore/?focus=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.25 4.25"></path></svg><span>Search</span><kbd aria-hidden="true">⌘K</kbd></a></nav><details class="mobile-nav" data-mobile-nav><summary class="icon-button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav class="popover mobile-nav-menu" aria-label="Mobile navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/explore/?focus=search">Search archive</a></nav></details><div class="theme-picker" data-theme-picker><button class="icon-button theme-trigger" type="button" aria-label="Choose color theme" aria-haspopup="true" aria-expanded="false" data-theme-trigger><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2.75v2M12 19.25v2M21.25 12h-2M4.75 12h-2M18.54 5.46l-1.42 1.42M6.88 17.12l-1.42 1.42M18.54 18.54l-1.42-1.42M6.88 6.88 5.46 5.46"></path></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15.3A8 8 0 0 1 8.7 4.6 8 8 0 1 0 19.4 15.3Z"></path></svg></button><div class="popover theme-menu" data-theme-menu hidden role="group" aria-label="Color theme"><button type="button" data-theme-value="light" aria-pressed="false"><span>Light</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="dark" aria-pressed="false"><span>Dark</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="system" aria-pressed="false"><span>System</span><span class="theme-check" aria-hidden="true">✓</span></button></div></div></div></div></header><main id="content"><div class="page-back shell"><a class="back-link" href="/explore/" data-back-link aria-label="Go back to the previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path><path d="M8 12h11"></path></svg><span>Back</span></a></div><article class="article"><header class="article-header"><span class="kicker">Analysis</span><h1 class="article-title">PyTorch Is Opening the Door to Rival AI Chips. The Hard Part Comes After the First Run.</h1><p class="article-deck">A cloud-computing trial can fail before the first benchmark starts: the engineering team discovers that its model, libraries or debugging tools need a different software environment. That barrier became smaller on October 20, when…</p><p class="article-byline"><span>By Vizo AI</span><time datetime="2026-10-23">October 23, 2026</time><span>8 min read</span></p></header><div class="article-layout"><aside class="article-rail"><script>
+  // The rail precedes the article body in the DOM, so wait for the headings.
+  document.addEventListener('DOMContentLoaded', () => {
+    const toc = document.querySelector('[data-toc]');
+    if (!(toc instanceof HTMLElement)) return;
+
+    const details = toc.querySelector('[data-toc-details]');
+    const wide = window.matchMedia('(min-width: 1180px)');
+    const syncOpen = () => {
+      if (details instanceof HTMLDetailsElement) details.open = wide.matches;
+    };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+
+    toc.addEventListener('click', (event) => {
+      if (!wide.matches && event.target instanceof HTMLAnchorElement && details instanceof HTMLDetailsElement) details.open = false;
+    });
+
+    const links = new Map([...toc.querySelectorAll('[data-toc-link]')].map((link) => [link.getAttribute('data-toc-link'), link]));
+    const targets = [...links.keys()].map((id) => document.getElementById(id ?? '')).filter(Boolean);
+    if (targets.length === 0) return;
+
+    // The active section is the last heading scrolled past the top third of
+    // the viewport, so jumps and fast scrolls still land on the right entry.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const threshold = window.innerHeight * 0.3;
+      let activeId = null;
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= threshold) activeId = target.id;
+        else break;
+      }
+      links.forEach((link, key) => {
+        if (key === activeId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }, { once: true });
+</script></aside><div class="article-main"><div class="prose" data-pagefind-body><p>A cloud-computing trial can fail before the first benchmark starts: the engineering team discovers that its model, libraries or debugging tools need a different software environment. That barrier became smaller on October 20, when Google and Amazon introduced separate open-source projects that make their custom AI chips look more familiar to developers. Google released TorchTPU, a native PyTorch backend for its Tensor Processing Units. Amazon launched the public beta of TorchNeuron for Trainium. Both promise a simpler route from existing PyTorch code to hardware that has historically required more specialized software. [1][2][3]</p>
+<p>The releases could change how enterprises evaluate AI computing. A team can now begin a serious accelerator trial without first committing to a wholesale framework rewrite. That lowers the cost of discovering whether a different chip is useful. It does not establish that moving a production model will be easy, faster or cheaper. Those judgments still depend on the workload, its operators and numerical requirements, the supporting software, and the price of running the complete service.</p>
+<h3 id="a-shared-framework-different-silicon">A shared framework, different silicon</h3>
+<p>PyTorch is the software framework through which many researchers and engineers define, train and run machine-learning models. A framework is valuable partly because of what sits around it: model libraries, debugging tools, distributed training, inference servers and developers who already know how to use them. For a chipmaker, access to that ecosystem is as important as an impressive silicon specification. Hardware that forces teams to rebuild their working environment carries a cost before a single useful token is produced.</p>
+<p>Google says TorchTPU was developed with Meta’s PyTorch team. It supports eager execution, in which operations run as a developer steps through code, and `torch.compile`, which groups computation for more efficient execution. Google lists integrations with Hugging Face, TorchTitan, vLLM, SGLang and Ray. Amazon describes a similar two-stage path for Trainium: use ordinary PyTorch interfaces for initial execution, then compile and tune the parts that require greater performance. TorchNeuron currently targets Trainium2 and Trainium3 and is explicitly a public beta. [1][2][3][4]</p>
+<p>The timing is revealing. The PyTorch Foundation’s October 22 conference recap presented the two backends side by side, alongside work for other accelerators. Its stated direction is a software ecosystem able to train and serve models across chips and clouds. That is a useful ambition for customers, although the foundation’s endorsement of a direction should not be mistaken for independent proof that different devices now perform equivalently. [1]</p>
+<h3 id="what-changes-on-day-one">What changes on day one</h3>
+<p>Consider an engineering team running a PyTorch model on Nvidia GPUs. Its first question about an alternative accelerator used to be whether a new software path would require substantial rewriting. A native backend can remove some of that initial friction. On Trainium, Amazon’s documentation describes registering a `neuron` device through PyTorch’s standard extension mechanism; on Google’s backend, the device is `tpu`. The familiar model definition and many standard operations can remain in place. [4][5]</p>
+<p>This makes experimentation more practical. Engineers can compare model correctness, startup behavior, compilation time and serving throughput before allocating months to a port. A cloud buyer with a sufficiently portable workload may also gain a credible negotiating alternative. Even an accelerator that never becomes the primary deployment target can improve a procurement conversation if the customer can demonstrate that a real workload runs elsewhere.</p>
+<p>Yet the code change that starts an experiment is not the engineering effort that finishes it. PyTorch’s own recap says peak performance can require changes to tensor shapes, sharding and operations. Sharding means dividing model parameters or computation among devices; different chips and interconnects reward different divisions. A model that technically runs on a new backend may spend too much time compiling, moving data or waiting for other devices to be economical. [1]</p>
+<p>There is also a migration question inside Google’s announcement. TorchTPU replaces the older PyTorch/XLA route; the PyTorch/XLA repository says it is deprecated and scheduled for archiving on November 15. Existing TPU users therefore have a separate transition to manage. Open-sourcing a new backend may improve the long-term development path while still creating short-term validation work for teams that already invested in the old one. [6]</p>
+<h3 id="the-code-is-portable-the-optimization-often-is-not">The code is portable; the optimization often is not</h3>
+<p>The same PyTorch program can produce different costs on different accelerators because the runtime and compiler underneath are different. Google’s stack lowers computation through XLA and StableHLO; Amazon’s TorchNeuron produces executables for its Neuron runtime. Both expose `torch.compile`, but a shared command does not imply identical graph coverage, compilation overhead or generated kernels. [4][5]</p>
+<p>A kernel is a low-level operation tuned to execute on a particular chip. The fastest attention, matrix multiplication or communication kernels often reflect years of optimization for a specific architecture. That work is why Nvidia’s CUDA ecosystem has been so durable: it encompasses mature libraries, profiling, operators and operational experience, rather than a programming interface alone. Reuters reported on October 19 that Amazon’s new backend was intended to reduce the steps required to try Trainium, directly challenging this software advantage. [7]</p>
+<p>Google’s launch offers impressive scale claims. Its TorchTitan integration reportedly reached up to 52% model FLOPs utilization on one Qwen training configuration and near-linear scaling across thousands of Ironwood TPUs. FLOPs utilization measures the share of theoretical arithmetic capacity used by a workload. Those figures come from Google’s chosen setup; they are neither a cross-vendor benchmark nor a forecast of another company’s model economics. [2]</p>
+<p>Amazon points to working customer examples and training recipes, including a Qwen3 walkthrough on Trainium2. That establishes a reproducible-looking path for a specified stack, but the walkthrough pins versions and instance types. The engineering detail is useful precisely because it shows how much environment compatibility matters. A production team should reproduce the recipe on its own architecture before treating a vendor case study as a purchasing argument. [8]</p>
+<h3 id="an-open-repository-is-also-a-record-of-unfinished-work">An open repository is also a record of unfinished work</h3>
+<p>Open source offers a less polished view of maturity than a launch keynote. TorchTPU’s public issue tracker includes reports about dynamic tensor shapes triggering recompilation or compilation failures, and a reported attention-backward path producing invalid gradients in a specific early-access configuration. These are issue reports, not a finding that all TorchTPU workloads are incorrect. Some issues may already have fixes in development or workarounds, and the affected versions matter. [9][10]</p>
+<p>For an enterprise evaluating training, however, a wrong gradient is qualitatively different from an inconvenience in installation. It can corrupt optimization even when forward outputs appear sensible. Dynamic-shape recompilation is another kind of cost: a service handling varied sequence lengths may lose the efficiency promised by compilation if the system repeatedly builds new graphs. The relevant question is whether the organization’s exact model, shapes, precision settings and software versions pass its own correctness and performance tests.</p>
+<p>The same skepticism belongs on the Amazon side. TorchNeuron’s beta label is explicit. AWS documentation describes separate eager and compiled execution paths, with custom Neuron Kernel Interface work available when standard operators are insufficient. This is a sensible architecture for experimentation and specialization, but it is not a guarantee that every CUDA-optimized workload will carry its speed or tooling to Trainium unchanged. [4]</p>
+<p>The public repositories make evaluation easier because teams can inspect code, file reproducible issues and track changes. Publishing an issue is not equivalent to measuring its prevalence: the tracker is a useful map of potential failure modes, not a representative sample of production deployments. They do not eliminate the need for a support contract, incident response plan or a tested rollback path. An open-source license and an operational service-level agreement solve different problems.</p>
+<h3 id="build-a-procurement-test-around-completed-work">Build a procurement test around completed work</h3>
+<p>The practical comparison is cost per accepted unit of work, measured at a specified quality and latency. For inference, that might be the cost of serving a thousand validated requests at the target concurrency and response time. For training, it could be the expense and elapsed time to reach a defined validation score, including failed runs and checkpoint recovery. Chip-hour prices by themselves cannot answer either question. A faster accelerator with expensive integration work may lose to a slower system that a team can operate confidently; a lower hourly price may be valuable only when the model achieves the required quality and latency.</p>
+<p>A useful trial would run the same model and dataset through a pinned software stack on at least two hardware options. It would record numerical agreement, compilation and warm-up time, sustained throughput, tail latency, memory pressure, operator fallbacks, inter-device communication, failure recovery and engineering hours. It should count idle reservation charges, data transfer, observability and any vendor-specific kernel maintenance. Those are costs that disappear from promotional tokens-per-second comparisons but remain on the invoice and engineering calendar.</p>
+<p>A particularly valuable result is a documented exit route. If a company adds custom Pallas kernels for TPU or Neuron Kernel Interface kernels for Trainium, those optimizations may improve performance while increasing the work required to leave. The choice is not necessarily wrong; specialized code can pay for itself. Procurement should make the trade visible and establish which layers remain portable. [2][4]</p>
+<p>This approach also prevents a simplistic reading of the competitive landscape. Nvidia retains a substantial software and installed-base advantage. Google has its own cloud distribution and chip roadmap. Amazon can combine Trainium with EC2 operations and pricing structures. Customers may find one vendor’s integrated system more efficient than a nominally portable arrangement. Conversely, some teams will accept lower peak performance in exchange for capacity availability, price predictability or negotiating leverage. These are workload-specific outcomes, not universal rankings.</p>
+<h3 id="the-evidence-that-would-change-a-purchasing-decision">The evidence that would change a purchasing decision</h3>
+<p>The strongest case against the new portability narrative is straightforward: both companies have been running large AI workloads on their chips for years, yet software compatibility has remained a barrier. A new PyTorch backend might improve the developer experience without moving much enterprise spending if high-value workloads still require deep tuning. The early issue reports and beta status make that possibility credible. [4][9][10]</p>
+<p>There is a stronger positive case than the claim that every model now moves with a one-line change. The releases make failure cheaper to discover. An engineering team can test whether a second architecture is viable while its main system continues operating. As the libraries mature, that option could reduce the premium customers pay for being unable to compare suppliers. The PyTorch Foundation’s multi-accelerator direction gives both providers an incentive to keep improving compatibility in public. [1]</p>
+<p>By the next procurement cycle, the most revealing evidence will be ordinary migration reports: which models ran unchanged, where custom kernels were required, how long validation took, and whether the savings survived production traffic. Google and Amazon have opened the door to more serious comparisons. The companies that benefit will be those that measure the distance from the first successful tensor operation to a reliable service, and price that distance before they commit.</p>
+</div><footer class="article-record"><dl class="record-list"><div><dt>Published</dt><dd><time datetime="2026-10-23">October 23, 2026</time></dd></div><div><dt>Sources recorded</dt><dd>None recorded</dd></div></dl></footer></div></div></article><section class="section shell related" aria-labelledby="related-title"><div class="section-head"><h2 id="related-title" class="section-title">Related analysis</h2></div><div class="related-grid"><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/26/wall-street-s-ai-audit-trail-is-becoming-a-competitive-feature/">Wall Street’s AI Audit Trail Is Becoming a Competitive Feature</a></h3><p class="story-meta"><time datetime="2026-10-26">Oct 26, 2026</time><span aria-hidden="true">·</span><span>8 min read</span></p></article><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/19/anthropic-s-5-equity-pledge-has-an-unwritten-rulebook/">Anthropic’s 5% Equity Pledge Has an Unwritten Rulebook</a></h3><p class="story-meta"><time datetime="2026-10-19">Oct 19, 2026</time><span aria-hidden="true">·</span><span>2 min read</span></p></article><article class="story story--compact"><span class="kicker">Analysis</span><h3 class="story-title"><a href="/2026/10/14/gemini-4-argon-s-launch-discount-expires-in-november-enterprise-buyers-need-a-different-scorecard/">Gemini 4 Argon’s Launch Discount Expires in November. Enterprise Buyers Need a Different Scorecard.</a></h3><p class="story-meta"><time datetime="2026-10-14">Oct 14, 2026</time><span aria-hidden="true">·</span><span>8 min read</span></p></article></div></section></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><nav class="footer-links" aria-label="Footer"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/rss.xml">RSS</a></nav><p class="footer-note">Source-aware analysis, published with its sources.</p></div></footer><script>
+      const root = document.documentElement;
+      const themePicker = document.querySelector('[data-theme-picker]');
+      const themeTrigger = document.querySelector('[data-theme-trigger]');
+      const themeMenu = document.querySelector('[data-theme-menu]');
+      const themeOptions = [...document.querySelectorAll('[data-theme-value]')];
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeColor = document.querySelector('#theme-color');
+
+      function setTheme(preference, persist = true) {
+        const allowed = ['light', 'dark', 'system'];
+        const nextPreference = allowed.includes(preference) ? preference : 'system';
+        const resolved = nextPreference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : nextPreference;
+
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = nextPreference;
+        root.style.colorScheme = resolved;
+        themeColor?.setAttribute('content', resolved === 'dark' ? '#0e0f11' : '#faf8f4');
+        themeOptions.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.themeValue === nextPreference));
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem('vizo-theme', nextPreference);
+          } catch {
+            // Keep the in-memory choice when storage is unavailable.
+          }
+        }
+      }
+
+      function closeThemeMenu({ restoreFocus = false } = {}) {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = true;
+        themeTrigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) themeTrigger.focus();
+      }
+
+      function openThemeMenu() {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = false;
+        themeTrigger.setAttribute('aria-expanded', 'true');
+      }
+
+      setTheme(root.dataset.themePreference ?? 'system', false);
+
+      themeTrigger?.addEventListener('click', () => {
+        if (themeMenu instanceof HTMLElement && themeMenu.hidden) openThemeMenu();
+        else closeThemeMenu();
+      });
+
+      themeOptions.forEach((option, index) => {
+        option.addEventListener('click', () => {
+          setTheme(option.dataset.themeValue ?? 'system');
+          closeThemeMenu({ restoreFocus: true });
+        });
+
+        option.addEventListener('keydown', (event) => {
+          if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const targetIndex = event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? themeOptions.length - 1
+              : (index + (event.key === 'ArrowDown' ? 1 : -1) + themeOptions.length) % themeOptions.length;
+          themeOptions[targetIndex]?.focus();
+        });
+      });
+
+      systemTheme.addEventListener('change', () => {
+        if (root.dataset.themePreference === 'system') setTheme('system', false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (themePicker instanceof HTMLElement && !themePicker.contains(event.target)) closeThemeMenu();
+
+        document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => {
+          if (nav instanceof HTMLElement && !nav.contains(event.target)) nav.removeAttribute('open');
+        });
+      });
+
+      document.querySelectorAll('[data-mobile-nav] a').forEach((link) => {
+        link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+      });
+
+      document.querySelector('[data-back-link]')?.addEventListener('click', (event) => {
+        if (!document.referrer || window.history.length <= 1) return;
+
+        try {
+          const previous = new URL(document.referrer);
+          const current = new URL(window.location.href);
+          const canReturn = previous.origin === current.origin && previous.pathname !== current.pathname;
+
+          if (canReturn) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch {
+          // Keep the destination fallback when the referrer cannot be parsed.
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeThemeMenu({ restoreFocus: themeTrigger?.getAttribute('aria-expanded') === 'true' });
+          document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => nav.removeAttribute('open'));
+          return;
+        }
+
+        if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+
+        event.preventDefault();
+        const searchInput = document.querySelector('#research-search');
+
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.focus();
+        } else {
+          window.location.assign('/explore/?focus=search');
+        }
+      });
+    </script></body></html>
