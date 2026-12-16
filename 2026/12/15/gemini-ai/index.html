@@ -1,0 +1,288 @@
+<!DOCTYPE html><html lang="en"><head><script>
+      (() => {
+        const root = document.documentElement;
+        const media = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference = 'system';
+
+        try {
+          const stored = window.localStorage.getItem('vizo-theme');
+          if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored;
+        } catch {
+          // Storage can be unavailable in privacy-restricted contexts.
+        }
+
+        const resolved = preference === 'system' ? (media.matches ? 'dark' : 'light') : preference;
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = preference;
+        root.style.colorScheme = resolved;
+      })();
+    </script><meta charset="UTF-8"><meta name="viewport" content="width=device-width"><meta name="generator" content="Astro v7.2.0"><meta name="description" content="Learn how to quickly draft and refine documents in Google Docs and Sheets using Gemini AI. Step-by-step directions, privacy details, and free usage options."><meta id="theme-color" name="theme-color" content="#0e0f11"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="canonical" href="https://ai-blog.ixo8.com/2026/12/15/gemini-ai/"><link rel="alternate" type="application/rss+xml" title="Vizo AI" href="/rss.xml"><style>@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/24d457dd795739ed.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:normal;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb";src:url("/_astro/fonts/e0254323ea68b855.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:200 900;font-style:italic;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:normal;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}@font-face{font-family:"Source Serif 4-77ba8a10457dfacb fallback: Times New Roman";src:local("Times New Roman");font-display:swap;font-weight:200 900;font-style:italic;size-adjust:117.9077%;ascent-override:87.8653%;descent-override:28.4121%;line-gap-override:0%;}:root{--font-serif:"Source Serif 4-77ba8a10457dfacb","Source Serif 4-77ba8a10457dfacb fallback: Times New Roman",Georgia,serif;}</style><link rel="preload" href="/_astro/fonts/24d457dd795739ed.woff2" as="font" type="font/woff2" crossorigin><style>@font-face{font-family:Inter-912952f8a2e65f75;src:url("/_astro/fonts/5288773a5a229461.woff2") format("woff2");font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-weight:100 900;font-style:normal;}@font-face{font-family:"Inter-912952f8a2e65f75 fallback: Arial";src:local("Arial");font-display:swap;font-weight:100 900;font-style:normal;size-adjust:107.1194%;ascent-override:90.4365%;descent-override:22.518%;line-gap-override:0%;}:root{--font-sans:Inter-912952f8a2e65f75,"Inter-912952f8a2e65f75 fallback: Arial",ui-sans-serif,system-ui,sans-serif;}</style><link rel="preload" href="/_astro/fonts/5288773a5a229461.woff2" as="font" type="font/woff2" crossorigin><meta property="og:site_name" content="Vizo AI"><meta property="og:type" content="article"><meta property="og:title" content="Draft &amp; Refine Google Docs Fast with Gemini AI, Vizo AI"><meta property="og:description" content="Learn how to quickly draft and refine documents in Google Docs and Sheets using Gemini AI. Step-by-step directions, privacy details, and free usage options."><meta property="og:url" content="https://ai-blog.ixo8.com/2026/12/15/gemini-ai/"><meta name="twitter:card" content="summary_large_image"><title>Draft &amp; Refine Google Docs Fast with Gemini AI, Vizo AI</title><link rel="stylesheet" href="/_astro/BaseLayout.BtRPW27g.css"></head><body><a class="skip-link" href="#content">Skip to content</a><header class="site-header"><div class="shell nav"><a class="brand" href="/" aria-label="Vizo AI home"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><div class="nav-actions"><nav class="nav-links" aria-label="Primary navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a class="search-link" href="/explore/?focus=search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"></circle><path d="m16 16 4.25 4.25"></path></svg><span>Search</span><kbd aria-hidden="true">⌘K</kbd></a></nav><details class="mobile-nav" data-mobile-nav><summary class="icon-button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></summary><nav class="popover mobile-nav-menu" aria-label="Mobile navigation"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/explore/?focus=search">Search archive</a></nav></details><div class="theme-picker" data-theme-picker><button class="icon-button theme-trigger" type="button" aria-label="Choose color theme" aria-haspopup="true" aria-expanded="false" data-theme-trigger><svg class="theme-icon theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.25"></circle><path d="M12 2.75v2M12 19.25v2M21.25 12h-2M4.75 12h-2M18.54 5.46l-1.42 1.42M6.88 17.12l-1.42 1.42M18.54 18.54l-1.42-1.42M6.88 6.88 5.46 5.46"></path></svg><svg class="theme-icon theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.4 15.3A8 8 0 0 1 8.7 4.6 8 8 0 1 0 19.4 15.3Z"></path></svg></button><div class="popover theme-menu" data-theme-menu hidden role="group" aria-label="Color theme"><button type="button" data-theme-value="light" aria-pressed="false"><span>Light</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="dark" aria-pressed="false"><span>Dark</span><span class="theme-check" aria-hidden="true">✓</span></button><button type="button" data-theme-value="system" aria-pressed="false"><span>System</span><span class="theme-check" aria-hidden="true">✓</span></button></div></div></div></div></header><main id="content"><div class="page-back shell"><a class="back-link" href="/explore/" data-back-link aria-label="Go back to the previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"></path><path d="M8 12h11"></path></svg><span>Back</span></a></div><article class="article"><header class="article-header"><a class="kicker" href="/topics/spreadsheets-and-documents/">Spreadsheets and documents</a><h1 class="article-title">Draft &amp; Refine Google Docs Fast with Gemini AI</h1><p class="article-deck">Learn how to quickly draft and refine documents in Google Docs and Sheets using Gemini AI. Step-by-step directions, privacy details, and free usage options.</p><p class="article-byline"><span>By Vizo AI</span><time datetime="2026-12-15">December 15, 2026</time><span>5 min read</span><a href="#sources">11 sources</a></p></header><div class="article-layout"><aside class="article-rail"><nav class="toc" aria-labelledby="toc-title" data-toc><details class="toc-details" data-toc-details open><summary id="toc-title">On this page</summary><ol><li><a href="#quick-answer" data-toc-link="quick-answer">Quick answer</a></li><li><a href="#key-takeaways" data-toc-link="key-takeaways">Key takeaways</a></li><li><a href="#before-you-start" data-toc-link="before-you-start">Before you start</a></li><li><a href="#the-free-way" data-toc-link="the-free-way">The free way</a></li><li><a href="#the-ai-way" data-toc-link="the-ai-way">The AI way</a></li><li><a href="#the-hands-off-way" data-toc-link="the-hands-off-way">The hands-off way</a></li><li><a href="#check-it-worked" data-toc-link="check-it-worked">Check it worked</a></li><li><a href="#common-mistakes" data-toc-link="common-mistakes">Common mistakes</a></li><li><a href="#what-it-costs-what-can-break-and-privacy" data-toc-link="what-it-costs-what-can-break-and-privacy">What it costs, what can break, and privacy</a></li><li><a href="#when-not-to-use-ai-for-this" data-toc-link="when-not-to-use-ai-for-this">When not to use AI for this</a></li><li><a href="#frequently-asked-questions" data-toc-link="frequently-asked-questions">Frequently asked questions</a></li><li><a href="#sources" data-toc-link="sources">Sources</a></li></ol></details></nav><script>
+  // The rail precedes the article body in the DOM, so wait for the headings.
+  document.addEventListener('DOMContentLoaded', () => {
+    const toc = document.querySelector('[data-toc]');
+    if (!(toc instanceof HTMLElement)) return;
+
+    const details = toc.querySelector('[data-toc-details]');
+    const wide = window.matchMedia('(min-width: 1180px)');
+    const syncOpen = () => {
+      if (details instanceof HTMLDetailsElement) details.open = wide.matches;
+    };
+    syncOpen();
+    wide.addEventListener('change', syncOpen);
+
+    toc.addEventListener('click', (event) => {
+      if (!wide.matches && event.target instanceof HTMLAnchorElement && details instanceof HTMLDetailsElement) details.open = false;
+    });
+
+    const links = new Map([...toc.querySelectorAll('[data-toc-link]')].map((link) => [link.getAttribute('data-toc-link'), link]));
+    const targets = [...links.keys()].map((id) => document.getElementById(id ?? '')).filter(Boolean);
+    if (targets.length === 0) return;
+
+    // The active section is the last heading scrolled past the top third of
+    // the viewport, so jumps and fast scrolls still land on the right entry.
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const threshold = window.innerHeight * 0.3;
+      let activeId = null;
+      for (const target of targets) {
+        if (target.getBoundingClientRect().top <= threshold) activeId = target.id;
+        else break;
+      }
+      links.forEach((link, key) => {
+        if (key === activeId) link.setAttribute('aria-current', 'location');
+        else link.removeAttribute('aria-current');
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = window.requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    update();
+  }, { once: true });
+</script></aside><div class="article-main"><div class="prose" data-pagefind-body><p>Drafting or refining a document in Google Docs or Sheets can take time. Gemini AI in Google Workspace can help you create or improve drafts much faster. This guide gives clear steps to draft and refine your Docs using Gemini.</p>
+<h2 id="quick-answer">Quick answer</h2>
+<p>You can draft and refine documents in Google Docs or Sheets using the built-in Gemini AI or “Help me write” feature. Click the Gemini or “Help me write” icon, describe your desired content or edits, review AI suggestions, and accept or reject the changes. Check your Workspace plan for Gemini access; some features require a paid plan.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ul>
+<li>You can get first drafts or outlines written in Google Docs or Sheets using Gemini.</li>
+<li>Instantly make sections clearer, shorter, or more formal with one click.</li>
+<li>Refine individual sections with prompts and review each suggestion.</li>
+<li>You can direct Gemini to reference your own files for more accurate drafts.</li>
+<li>If you don’t have Gemini inside Docs/Sheets, you can use the Gemini web app with a Google account and copy results into Docs.</li>
+</ul>
+<h2 id="before-you-start">Before you start</h2>
+<ul>
+<li>You need: a computer with a browser, a Google account, and access to Google Docs or Sheets.</li>
+<li>Some Gemini features require a paid Workspace or AI Pro plan—check Google’s pricing page or your admin for eligibility.</li>
+<li>Optional: have a sample document or spreadsheet to practice on.</li>
+</ul>
+<p>Once you’re set up, you can try the free method first.</p>
+<h2 id="the-free-way">The free way</h2>
+<ol>
+<li>Go to <strong>docs.google.com</strong> and sign in.</li>
+<li>Open an existing document or start a new one.</li>
+<li>Look for the <strong>Help me write</strong>, pen, or Gemini icon.</li>
+<li>Click the icon. In the prompt box, describe what you want (for example: <code>Write a project plan outline</code>).</li>
+<li>Review Gemini’s suggestions. Edit if needed, and choose to <strong>Accept</strong> or <strong>Reject</strong> the recommendations.</li>
+<li>If you don’t see Gemini features in Docs/Sheets, visit <strong>gemini.google.com</strong>, paste your content, run your prompt, and copy the results back into Docs.</li>
+</ol>
+<p>You can now use basic drafting and editing with Gemini.</p>
+<h2 id="the-ai-way">The AI way</h2>
+<p><strong>Prompt to copy:</strong></p>
+<pre class="astro-code github-dark-default" style="background-color:#0d1117;color:#e6edf3; overflow-x: auto;" tabindex="0" data-language="plaintext"><code><span class="line"><span>Write a summary of our Q1 sales figures using clear language. Highlight top-performing products and any major trends.</span></span></code></pre>
+<p><strong>Worked example:</strong></p>
+<ul>
+<li><strong>Input:</strong> “Write a summary of our Q1 sales figures. Highlight top-performing products and any major trends.”</li>
+<li><strong>Sample output:</strong> “In Q1, the highest sales were for Product X and Product Y. Overall sales grew by 12% compared to last quarter. The main growth trend was in online purchases, which increased by 25%.”</li>
+</ul>
+<p><strong>How to check:</strong><br>
+Compare any facts or names in Gemini suggestions with your Sheets data or linked files. Always verify names and numbers before accepting edits.</p>
+<p>Gemini can sometimes show which files it used for facts or numbers.</p>
+<h2 id="the-hands-off-way">The hands-off way</h2>
+<p>If you need to draft similar documents regularly, use a workflow tool like n8n or Zapier combined with Gemini. The general process is:</p>
+<ol>
+<li>Set up the tool to watch for new rows added to a Google Sheet.</li>
+<li>When a new row appears, it triggers Gemini with your draft prompt.</li>
+<li>Gemini’s draft fills a Docs template with the provided data.</li>
+<li>Review each generated document before sharing.</li>
+</ol>
+<p>There are no ready-made templates for this specific flow—customize as needed, and always check each draft yourself.</p>
+<p>Use automation only if you review every draft for accuracy and privacy.</p>
+<h2 id="check-it-worked">Check it worked</h2>
+<ul>
+<li>Gemini’s draft appears directly in your Docs file or Sheets cell where you started.</li>
+<li>Suggested edits show up for you to accept or reject.</li>
+<li>Gemini can show which files it referenced for facts when you review the suggestions.</li>
+</ul>
+<h2 id="common-mistakes">Common mistakes</h2>
+<ul>
+<li>Not double-checking or fact-checking AI text—always verify against your own data.</li>
+<li>Giving vague prompts; more detail improves results.</li>
+<li>Pasting sensitive or personal data; avoid sharing confidential content with Gemini.</li>
+<li>Not seeing Gemini in Docs/Sheets—your plan may not have it, or you might need gemini.google.com.</li>
+</ul>
+<h2 id="what-it-costs-what-can-break-and-privacy">What it costs, what can break, and privacy</h2>
+<ul>
+<li>Some Gemini features in Docs and Sheets require a paid Workspace or AI Pro subscription. Check Google’s pricing page or ask your admin for current status.</li>
+<li>Free accounts can use the Gemini web app for basic tasks—features and limits vary.</li>
+<li>According to Google, Gemini does not use your prompts or content for model training or ads, and your prompts are only visible to you.</li>
+<li>Prompts and context are stored in your account’s history and are not shared with others.</li>
+<li>Always check the privacy and feature limits that apply to your account.</li>
+</ul>
+<h2 id="when-not-to-use-ai-for-this">When not to use AI for this</h2>
+<ul>
+<li>Do not use Gemini AI with highly sensitive or regulated documents where privacy or compliance is strict.</li>
+<li>Don’t rely on AI drafts for legal or absolute accuracy—always review before sharing or finalizing.</li>
+<li>If your Docs/Sheets plan does not show Gemini and you cannot access the web app, you can’t use AI for this task.</li>
+</ul>
+<h2 id="frequently-asked-questions">Frequently asked questions</h2>
+<h3 id="how-do-i-know-if-i-have-access-to-gemini-in-docs-or-sheets">How do I know if I have access to Gemini in Docs or Sheets?</h3>
+<p>Look for the “Help me write” or Gemini icon. If you don’t see it, you may need Workspace Labs, AI Premium, or a specific paid plan.</p>
+<h3 id="can-i-use-gemini-ai-features-with-a-free-google-account">Can I use Gemini AI features with a free Google account?</h3>
+<p>You can use the Gemini web app to draft and refine content; direct Docs/Sheets integration for free accounts is limited or experimental.</p>
+<h3 id="is-my-data-private-when-using-gemini-in-workspace">Is my data private when using Gemini in Workspace?</h3>
+<p>Google states your prompts and content are not used for model training or ads, and stay private in your account.</p>
+<h3 id="what-should-i-do-if-gemini-gives-the-wrong-details">What should I do if Gemini gives the wrong details?</h3>
+<p>Always check Gemini’s suggestions against your data or documents—never accept errors.</p>
+<h3 id="are-there-automation-options-if-i-do-this-every-day">Are there automation options if I do this every day?</h3>
+<p>Yes. A workflow tool like n8n or Zapier can automate drafts from Sheet data into a Docs template. Always review drafts.</p>
+<h3 id="what-if-i-dont-see-any-gemini-or-ai-options-in-docs">What if I don’t see any Gemini or AI options in Docs?</h3>
+<p>Try gemini.google.com. If unavailable, contact your admin or see the Workspace Labs page.</p>
+<p>You’re ready to save time drafting and refining documents with Gemini AI.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li><a href="https://knowledge.workspace.google.com/admin/generative-ai/generative-ai-in-google-workspace-privacy-hub">Generative AI in Google Workspace Privacy Hub | Google Workspace Help</a></li>
+<li><a href="https://www.leadwithai.co/ai-tools/gemini-in-google-docs">Gemini in Google Docs: How Leaders Use It to Draft and Edit Documents (2026 Guide) | Lead with AI</a></li>
+<li><a href="https://www.wps.ai/blog/which-office-suites-include-a-built-in-ai-assistant-for-documents-2026-compariso">Which Office Suites Include a Built-In AI Assistant for Documents? (2026 Comparison) | WPS Office Blog</a></li>
+<li><a href="https://spellbook.com/learn/is-gemini-private">Is Gemini Private? What Google Keeps, and Who Can See It - Spellbook</a></li>
+<li><a href="https://support.google.com/docs/answer/13447609?hl=en">Write &amp; edit with Gemini in Docs - Google Docs Editors Help</a></li>
+<li><a href="https://www.make.com/integrations/gemini-ai/google-docs">Google Gemini AI + Google Docs Integration | Make</a></li>
+<li><a href="https://www.bluehost.com/blog/use-gemini-google-docs">How to Use Gemini in Google Docs: 10 Business Use Cases</a></li>
+<li><a href="https://freeacademy.ai/blog/how-to-use-gemini-google-docs-sheets">How to Use Gemini in Google Docs and Sheets (Free Guide)</a></li>
+<li><a href="https://workspace.google.com/solutions/ai">Ferramentas de IA para empresas | Google Workspace</a></li>
+<li><a href="https://www.linkedin.com/pulse/focus-google-docs-gets-writing-partner-marion-z-murphy-dfknc">In Focus: Google Docs Gets a Writing Partner</a></li>
+<li><a href="https://support.google.com/docs/answer/14206696?hl=en">Collaborate with Gemini in Google Docs - Computer - Google Docs Editors Help</a></li>
+</ul>
+</div><footer class="article-record"><dl class="record-list"><div><dt>Published</dt><dd><time datetime="2026-12-15">December 15, 2026</time></dd></div><div><dt>Sources recorded</dt><dd>11</dd></div><div><dt>Tags</dt><dd>Gemini AI, Google Docs, Google Sheets</dd></div></dl></footer></div></div></article></main><footer class="site-footer"><div class="shell footer-inner"><a class="brand" href="/"><span class="brand-mark" aria-hidden="true"></span><span>Vizo AI</span></a><nav class="footer-links" aria-label="Footer"><a href="/topics/">Topics</a><a href="/explore/">Archive</a><a href="/about/">About</a><a href="/rss.xml">RSS</a></nav><p class="footer-note">Step-by-step guides, published with their sources.</p></div></footer><script>
+      const root = document.documentElement;
+      const themePicker = document.querySelector('[data-theme-picker]');
+      const themeTrigger = document.querySelector('[data-theme-trigger]');
+      const themeMenu = document.querySelector('[data-theme-menu]');
+      const themeOptions = [...document.querySelectorAll('[data-theme-value]')];
+      const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+      const themeColor = document.querySelector('#theme-color');
+
+      function setTheme(preference, persist = true) {
+        const allowed = ['light', 'dark', 'system'];
+        const nextPreference = allowed.includes(preference) ? preference : 'system';
+        const resolved = nextPreference === 'system' ? (systemTheme.matches ? 'dark' : 'light') : nextPreference;
+
+        root.dataset.theme = resolved;
+        root.dataset.themePreference = nextPreference;
+        root.style.colorScheme = resolved;
+        themeColor?.setAttribute('content', resolved === 'dark' ? '#0e0f11' : '#faf8f4');
+        themeOptions.forEach((option) => {
+          option.setAttribute('aria-pressed', String(option.dataset.themeValue === nextPreference));
+        });
+
+        if (persist) {
+          try {
+            window.localStorage.setItem('vizo-theme', nextPreference);
+          } catch {
+            // Keep the in-memory choice when storage is unavailable.
+          }
+        }
+      }
+
+      function closeThemeMenu({ restoreFocus = false } = {}) {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = true;
+        themeTrigger.setAttribute('aria-expanded', 'false');
+        if (restoreFocus) themeTrigger.focus();
+      }
+
+      function openThemeMenu() {
+        if (!(themeMenu instanceof HTMLElement) || !(themeTrigger instanceof HTMLButtonElement)) return;
+        themeMenu.hidden = false;
+        themeTrigger.setAttribute('aria-expanded', 'true');
+      }
+
+      setTheme(root.dataset.themePreference ?? 'system', false);
+
+      themeTrigger?.addEventListener('click', () => {
+        if (themeMenu instanceof HTMLElement && themeMenu.hidden) openThemeMenu();
+        else closeThemeMenu();
+      });
+
+      themeOptions.forEach((option, index) => {
+        option.addEventListener('click', () => {
+          setTheme(option.dataset.themeValue ?? 'system');
+          closeThemeMenu({ restoreFocus: true });
+        });
+
+        option.addEventListener('keydown', (event) => {
+          if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) return;
+          event.preventDefault();
+          const targetIndex = event.key === 'Home'
+            ? 0
+            : event.key === 'End'
+              ? themeOptions.length - 1
+              : (index + (event.key === 'ArrowDown' ? 1 : -1) + themeOptions.length) % themeOptions.length;
+          themeOptions[targetIndex]?.focus();
+        });
+      });
+
+      systemTheme.addEventListener('change', () => {
+        if (root.dataset.themePreference === 'system') setTheme('system', false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (themePicker instanceof HTMLElement && !themePicker.contains(event.target)) closeThemeMenu();
+
+        document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => {
+          if (nav instanceof HTMLElement && !nav.contains(event.target)) nav.removeAttribute('open');
+        });
+      });
+
+      document.querySelectorAll('[data-mobile-nav] a').forEach((link) => {
+        link.addEventListener('click', () => link.closest('details')?.removeAttribute('open'));
+      });
+
+      document.querySelector('[data-back-link]')?.addEventListener('click', (event) => {
+        if (!document.referrer || window.history.length <= 1) return;
+
+        try {
+          const previous = new URL(document.referrer);
+          const current = new URL(window.location.href);
+          const canReturn = previous.origin === current.origin && previous.pathname !== current.pathname;
+
+          if (canReturn) {
+            event.preventDefault();
+            window.history.back();
+          }
+        } catch {
+          // Keep the destination fallback when the referrer cannot be parsed.
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+          closeThemeMenu({ restoreFocus: themeTrigger?.getAttribute('aria-expanded') === 'true' });
+          document.querySelectorAll('[data-mobile-nav][open]').forEach((nav) => nav.removeAttribute('open'));
+          return;
+        }
+
+        if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== 'k') return;
+
+        event.preventDefault();
+        const searchInput = document.querySelector('#research-search');
+
+        if (searchInput instanceof HTMLInputElement) {
+          searchInput.focus();
+        } else {
+          window.location.assign('/explore/?focus=search');
+        }
+      });
+    </script></body></html>
